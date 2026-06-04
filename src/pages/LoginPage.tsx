@@ -2,6 +2,7 @@ import { type SubmitEvent, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { api } from '../api/axios';
+import "./RegisterPage.css";
 
 type ApiError = {
   message: string;
@@ -34,16 +35,29 @@ export default function LoginPage() {
   }
 
   return (
-    <form onSubmit={handleSubmit}>
-      <h1>Login</h1>
+  <form onSubmit={handleSubmit} className="register-form">
+    <h1>Login</h1>
 
-      <input placeholder="Email" value={form.email} onChange={(e) => setForm((p) => ({ ...p, email: e.target.value }))} />
+    <input
+      placeholder="Email"
+      value={form.email}
+      onChange={(e) =>
+        setForm((p) => ({ ...p, email: e.target.value }))
+      }
+    />
 
-      <input type="password" placeholder="Password" value={form.password} onChange={(e) => setForm((p) => ({ ...p, password: e.target.value }))} />
+    <input
+      type="password"
+      placeholder="Password"
+      value={form.password}
+      onChange={(e) =>
+        setForm((p) => ({ ...p, password: e.target.value }))
+      }
+    />
 
-      <button type="submit">Login</button>
+    <button type="submit">Login</button>
 
-      {error && <p>{error}</p>}
-    </form>
-  );
+    {error && <p className="error">{error}</p>}
+  </form>
+);
 }

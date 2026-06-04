@@ -2,6 +2,7 @@ import { type SubmitEvent, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { api } from '../api/axios';
+import "./RegisterPage.css";
 
 type ApiError = {
   message: string;
@@ -35,18 +36,37 @@ export default function RegisterPage() {
   }
 
   return (
-    <form onSubmit={handleSubmit}>
-      <h1>Register</h1>
+    <form onSubmit={handleSubmit} className="register-form">
+  <h1>Register</h1>
 
-      <input placeholder="Username" value={form.username} onChange={(e) => setForm((p) => ({ ...p, username: e.target.value }))} />
+  <input
+    placeholder="Username"
+    value={form.username}
+    onChange={(e) =>
+      setForm((p) => ({ ...p, username: e.target.value }))
+    }
+  />
 
-      <input placeholder="Email" value={form.email} onChange={(e) => setForm((p) => ({ ...p, email: e.target.value }))} />
+  <input
+    placeholder="Email"
+    value={form.email}
+    onChange={(e) =>
+      setForm((p) => ({ ...p, email: e.target.value }))
+    }
+  />
 
-      <input type="password" placeholder="Password" value={form.password} onChange={(e) => setForm((p) => ({ ...p, password: e.target.value }))} />
+  <input
+    type="password"
+    placeholder="Password"
+    value={form.password}
+    onChange={(e) =>
+      setForm((p) => ({ ...p, password: e.target.value }))
+    }
+  />
 
-      <button type="submit">Create Account</button>
+  <button type="submit">Create Account</button>
 
-      {error && <p>{error}</p>}
-    </form>
+  {error && <p className="error">{error}</p>}
+</form>
   );
 }

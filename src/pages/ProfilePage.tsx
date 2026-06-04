@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { api } from '../api/axios';
+import "./ProfilePage.css"
 
 type User = {
   userId: string;
@@ -20,21 +21,31 @@ export default function ProfilePage() {
     .catch(() => setAuth(null));
   }, []);
 
-  if(!auth) return <p>Loading...</p>
+if (!auth) return <p className="loading">Loading...</p>;
 
-  return (
-    <div>
-      <h1>Profile</h1>
+return (
+  <div className="profile-card">
+    <h1>Profile</h1>
 
-      <p>Username: {auth.user.username} </p>
-      <p>Email: {auth.user.email}</p>
+    <div className="profile-info">
+      <p>
+        <span>Username</span>
+        {auth.user.username}
+      </p>
 
-      <h2>Roles</h2>
-      <ul>
-        {auth.user.role.map((r) => (
-          <li key={r}>{r}</li>
-        ))}
-      </ul>
+      <p>
+        <span>Email</span>
+        {auth.user.email}
+      </p>
     </div>
-  );
+
+    <h2>Roles</h2>
+
+    <ul className="roles-list">
+      {auth.user.role.map((r) => (
+        <li key={r}>{r}</li>
+      ))}
+    </ul>
+  </div>
+);
 }
